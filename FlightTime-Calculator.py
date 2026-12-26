@@ -1,10 +1,3 @@
-def ask(question):
-    while True:
-        answer = input(question).upper()
-        if answer == 'Y' or answer == 'N':
-            return answer
-        print('Please type Y or N')
-
 def ask_number(question):
     while True:
         answer = input(question)
@@ -20,6 +13,14 @@ def flight_time():
     batt_capacity = ask_number('What is the Capacity of your current battery? in mAh ')
     average_current_draw = ask_number('What is your average current draw in amps? ')
     reserve = ask_number('What battery reserve would you like to keep as a percentage? ')
+
+    if reserve > 100:
+        print('Reserve cannot be greater than 100%')
+        return
+
+    if average_current_draw == 0:
+        print('Current draw must be more than 0')
+        return
 
     amp_hours = batt_capacity / 1000
     usable_amp_hours = amp_hours * (1 - reserve / 100)
